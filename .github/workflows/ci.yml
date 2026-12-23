@@ -48,5 +48,10 @@ jobs:
       - name: 构建 Docker 镜像
         run: docker build -t web-info-extractor:0.1.0 .
 
+      - name: 检查镜像信息
+        run: |
+          docker images web-info-extractor
+          docker image inspect web-info-extractor:0.1.0 --format '镜像大小: {{.Size}} 字节 / 默认命令: {{.Config.Cmd}}'
+
       - name: 在容器内运行测试
         run: docker run --rm web-info-extractor:0.1.0
